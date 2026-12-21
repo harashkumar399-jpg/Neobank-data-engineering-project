@@ -1,0 +1,25 @@
+{
+  "name": "contacts_accounts_pipeline job",
+  "job_id": 506758047612777,
+  "created_by": "harashkumar399@gmail.com",
+  "run_as_owner": true,
+  "trigger": {
+    "pause_status": "UNPAUSED",
+    "periodic": {
+      "interval": 6,
+      "unit": "HOURS"
+    }
+  },
+  "max_concurrent_runs": 1,
+  "format": "MULTI_TASK",
+  "tasks": [
+    {
+      "task_key": "contacts_accounts_pipeline_job",
+      "run_if": "ALL_SUCCESS",
+      "timeout_seconds": 0,
+        "pipeline_task": {
+          "pipeline_id": "3140e96b-df18-4106-b65f-26dbb44fcea2"
+        }
+    }
+  ]
+}
