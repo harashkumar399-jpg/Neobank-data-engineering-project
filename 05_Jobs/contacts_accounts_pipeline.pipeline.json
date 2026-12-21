@@ -1,0 +1,38 @@
+{
+  "pipeline_id": "3140e96b-df18-4106-b65f-26dbb44fcea2",
+  "name": "contacts_accounts_pipeline",
+  "pipeline_type": "MANAGED_INGESTION",
+  "catalog": "salesforce",
+  "schema": "default",
+  "channel": "CURRENT",
+  "ingestion_definition": {
+    "source_type": "SALESFORCE",
+    "connection_name": "salesforce_data",
+    "objects": [
+      {
+        "table": {
+          "source_schema": "objects",
+          "source_table": "Account",
+          "destination_catalog": "salesforce",
+          "destination_schema": "default",
+          "destination_table": "account",
+          "table_configuration": {
+            "scd_type": "SCD_TYPE_2"
+          }
+        }
+      },
+      {
+        "table": {
+          "source_schema": "objects",
+          "source_table": "Contact",
+          "destination_catalog": "salesforce",
+          "destination_schema": "default",
+          "destination_table": "contact",
+          "table_configuration": {
+            "scd_type": "SCD_TYPE_2"
+          }
+        }
+      }
+    ]
+  }
+}
