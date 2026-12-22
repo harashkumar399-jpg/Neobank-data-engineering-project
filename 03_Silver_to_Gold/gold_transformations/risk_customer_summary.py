@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %sql
 # MAGIC CREATE OR REPLACE TABLE banking.gold.risk_customer_summary AS
 # MAGIC
@@ -21,3 +25,7 @@ FROM banking.gold.risk_customer_summary
 """).collect()[0]["cnt"]
 
 dbutils.notebook.exit(str(count))
+
+# COMMAND ----------
+
+
