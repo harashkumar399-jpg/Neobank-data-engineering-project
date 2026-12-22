@@ -1,0 +1,85 @@
+{
+  "created_time": 1797749299092,
+  "creator_user_name": "harashkumar399@gmail.com",
+  "job_id": 722351788568904,
+  "run_as_user_name": "harashkumar399@gmail.com",
+  "settings": {
+    "email_notifications": {
+      "no_alert_for_skipped_runs": false
+    },
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 4,
+    "name": "NeoBank_Source_to_Silver_Inner",
+    "parameters": [
+      {
+        "default": "",
+        "name": "run_id"
+      },
+      {
+        "default": "",
+        "name": "table_metadata"
+      }
+    ],
+    "parent_path": "/Workspace/Users/harashkumar399@gmail.com",
+    "performance_target": "PERFORMANCE_OPTIMIZED",
+    "queue": {
+      "enabled": true
+    },
+    "tasks": [
+      {
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "notebook_path": "/Repos/NeoBank-data-engineering-project/02_Source_to_Silver/02_Read_Table_Parameters.py",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "Get_List_of_Parameters",
+        "timeout_seconds": 0,
+        "webhook_notifications": {}
+      },
+      {
+        "depends_on": [
+          {
+            "task_key": "Get_List_of_Parameters"
+          }
+        ],
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "base_parameters": {
+            "table_parameters": "{{tasks.Get_List_of_Parameters.values.table_parameters}}"
+          },
+          "notebook_path": "/Repos/NeoBank-data-engineering-project/02_Source_to_Silver/03_Source_to_Bronze.py",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "Source_to_Bronze_Ingestion",
+        "timeout_seconds": 0,
+        "webhook_notifications": {}
+      },
+      {
+        "depends_on": [
+          {
+            "task_key": "Source_to_Bronze_Ingestion"
+          }
+        ],
+        "disabled": false,
+        "email_notifications": {},
+        "notebook_task": {
+          "base_parameters": {
+            "table_parameters": "{{tasks.Get_List_of_Parameters.values.table_parameters}}"
+          },
+          "notebook_path": "/Repos/NeoBank-data-engineering-project/02_Source_to_Silver/04_Bronze_to_Silver.py",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS",
+        "task_key": "Bronze_to_Silver_Ingestion",
+        "timeout_seconds": 0,
+        "webhook_notifications": {}
+      }
+    ],
+    "timeout_seconds": 0,
+    "webhook_notifications": {}
+  }
+}
