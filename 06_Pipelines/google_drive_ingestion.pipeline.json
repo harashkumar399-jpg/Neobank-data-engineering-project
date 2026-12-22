@@ -1,0 +1,54 @@
+{
+  "creator_user_name": "harashkumar399@gmail.com",
+  "effective_publishing_mode": "DEFAULT_PUBLISHING_MODE",
+  "last_modified": 1796653199291,
+  "latest_updates": [
+    {
+      "creation_time": "2026-12-07T14:20:02.006Z",
+      "state": "COMPLETED",
+      "update_id": "2dc9c23f-887d-40b3-80f6-a11251c9d684"
+    }
+  ],
+  "name": "google_drive_ingestion",
+  "pipeline_id": "3700f820-08d4-485c-937c-cd354ccb770f",
+  "run_as_user_name": "harashkumar399@gmail.com",
+  "spec": {
+    "catalog": "workspace",
+    "channel": "PREVIEW",
+    "id": "3700f820-08d4-485c-937c-cd354ccb770f",
+    "ingestion_definition": {
+      "connection_name": "google_drive_connection",
+      "objects": [
+        {
+          "table": {
+            "connector_options": {
+              "gdrive_options": {
+                "entity_type": "FILE",
+                "file_ingestion_options": {
+                  "format": "CSV",
+                  "format_options": {
+                    "multiLine": "false",
+                    "header": "true",
+                    "delimiter": ",",
+                    "escape": "\"",
+                    "mergeSchema": "true"
+                  },
+                  "schema_evolution_mode": "NONE"
+                },
+                "url": "https://drive.google.com/drive/folders/1Qu36XPDtJq7rmsuXlddcMHNQloN7Ft4r?usp=sharing"
+              }
+            },
+            "destination_catalog": "workspace",
+            "destination_schema": "default",
+            "destination_table": "google_drive_data",
+            "table_configuration": {}
+          }
+        }
+      ],
+      "source_type": "GOOGLE_DRIVE"
+    },
+    "name": "google_drive_ingestion",
+    "schema": "default"
+  },
+  "state": "IDLE"
+}
